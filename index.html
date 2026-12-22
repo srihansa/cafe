@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cafe</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 18px;
+        }
+
+        /* Navigation */
+
+        nav {
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            padding: 12px 20px;
+        }
+
+        nav a:hover {
+            background-color: lightgray;
+        }
+
+        /* Home */
+
+        .home {
+            height: 550px;
+            margin-top: 45px;
+            background-image: url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1500");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+        }
+
+        .home h1 {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            font-weight: normal;
+        }
+
+        .hours {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            background: black;
+            padding: 5px;
+        }
+
+        .address {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+        }
+
+        /* Common Sections */
+
+        section {
+            max-width: 800px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .heading {
+            text-align: center;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+        }
+
+        .photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-top: 20px;
+        }
+
+        .quote {
+            background-color: #eee;
+            padding: 20px;
+            border-left: 5px solid gray;
+        }
+
+        /* Menu */
+
+        .tabs {
+            display: flex;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 12px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .tabs button.active {
+            background: #555;
+            color: white;
+        }
+
+        .menu-list {
+            padding: 25px;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        .menu-item {
+            margin-bottom: 30px;
+        }
+
+        .menu-item h3 {
+            font-weight: normal;
+        }
+
+        .menu-item p {
+            color: gray;
+        }
+
+        /* Contact */
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+        }
+
+        .send {
+            background: black;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #eee;
+            text-align: center;
+            padding: 35px;
+        }
+
+        @media(max-width:600px) {
+            .home h1 {
+                font-size: 55px;
+            }
+
+            nav a {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#menu">MENU</a>
+        <a href="#where">WHERE</a>
+    </nav>
+
+    <!-- Home -->
+
+    <div class="home" id="home">
+
+        <h1>the<br>Cafe</h1>
+
+        <span class="hours">
+            Open from 6am to 5pm
+        </span>
+
+        <span class="address">
+            15 Adr street, 5015
+        </span>
+
+    </div>
+
+    <!-- About -->
+
+    <section id="about">
+
+        <h2 class="heading">ABOUT THE CAFE</h2>
+
+        <p>
+            The Cafe was founded by Mr. Smith.
+            We provide fresh coffee, breakfast,
+            lunch sandwiches and delicious food.
+        </p>
+
+        <p>
+            We serve fresh made-to-order breakfast,
+            coffee and lunch.
+        </p>
+
+        <div class="quote">
+            <p>
+                "Fresh is the new sweet."
+            </p>
+
+            <p>Chef and Owner: Liam Brown</p>
+        </div>
+
+        <!-- Different About Image -->
+
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000"
+        alt="Cafe interior">
+
+        <p><b>Opening hours:</b> Everyday from 6am to 5pm.</p>
+
+        <p><b>Address:</b> 15 Adr street, 5015, NY</p>
+
+    </section>
+
+    <!-- Menu -->
+
+    <section id="menu">
+
+        <h2 class="heading">THE MENU</h2>
+
+        <div class="tabs">
+
+            <button id="eatBtn"
+            class="active"
+            onclick="showMenu('eat')">
+                Eat
+            </button>
+
+            <button id="drinkBtn"
+            onclick="showMenu('drink')">
+                Drink
+            </button>
+
+        </div>
+
+        <!-- Eat -->
+
+        <div class="menu-list" id="eatMenu">
+
+            <div class="menu-item">
+                <h3>Bread Basket</h3>
+                <p>Fresh baked breads and muffins - 5.50</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Honey Almond Granola</h3>
+                <p>Honey toasted oats and almonds - 7.00</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Belgian Waffle</h3>
+                <p>Vanilla flavored batter - 7.50</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Scrambled Eggs</h3>
+                <p>Eggs with roasted pepper - 7.50</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Blueberry Pancakes</h3>
+                <p>With syrup and butter - 8.50</p>
+            </div>
+
+        </div>
+
+        <!-- Drink -->
+
+        <div class="menu-list"
+        id="drinkMenu"
+        style="display:none">
+
+            <div class="menu-item">
+                <h3>Coffee</h3>
+                <p>Regular coffee - 2.50</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Chocolato</h3>
+                <p>Chocolate espresso with milk - 4.50</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Iced Tea</h3>
+                <p>Freshly brewed iced tea - 3.00</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Soda</h3>
+                <p>Coke, Sprite, Fanta - 2.50</p>
+            </div>
+
+        </div>
+
+        <!-- Different Menu Image -->
+
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1000"
+        alt="Coffee cup">
+
+    </section>
+
+    <!-- Where -->
+
+    <section id="where">
+
+        <h2 class="heading">WHERE TO FIND US</h2>
+
+        <p>Find us at some address at some place.</p>
+
+        <!-- Different Where Image -->
+
+        <img class="photo"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000"
+        alt="Cafe dining area">
+
+        <p>
+            We offer full-service catering
+            for any event, large or small.
+        </p>
+
+        <p>Reserve a table or send us a message:</p>
+
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text"
+            placeholder="Name" required>
+
+            <input type="number"
+            placeholder="How many people" required>
+
+            <input type="datetime-local">
+
+            <input type="text"
+            placeholder="Message / Special requirements">
+
+            <button class="send" type="submit">
+                SEND MESSAGE
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        Powered by My Cafe
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function showMenu(type) {
+
+            let eatMenu = document.getElementById("eatMenu");
+
+            let drinkMenu = document.getElementById("drinkMenu");
+
+            let eatBtn = document.getElementById("eatBtn");
+
+            let drinkBtn = document.getElementById("drinkBtn");
+
+            if (type === "eat") {
+
+                eatMenu.style.display = "block";
+
+                drinkMenu.style.display = "none";
+
+                eatBtn.classList.add("active");
+
+                drinkBtn.classList.remove("active");
+
+            }
+
+            else {
+
+                eatMenu.style.display = "none";
+
+                drinkMenu.style.display = "block";
+
+                drinkBtn.classList.add("active");
+
+                eatBtn.classList.remove("active");
+
+            }
+
+        }
+
+        function sendMessage(event) {
+
+            event.preventDefault();
+
+            alert("Thank you for contacting us!");
+
+        }
+
+    </script>
+
+</body>
+</html>
